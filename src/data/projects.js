@@ -1,6 +1,86 @@
 
 export const projects = [
   {
+    slug: 'malware-gate',
+    name: 'Malware Gate',
+    period: '2026.11.26 — 2026.12.11',
+    tagline: '머신러닝으로 악성 파일을 판정하는 클라우드 업로드 검사 서비스',
+    description:
+      'BODMAS 악성코드 데이터셋으로 5가지 모델을 비교해 XGBoost를 선정하고, 업로드된 파일 특성을 검사해 격리·허용을 판정하는 웹 서비스로 연결한 3인 팀 프로젝트입니다.',
+    accent: 'crimson',
+
+    tech: [
+      'Python',
+      'scikit-learn',
+      'LightGBM',
+      'XGBoost',
+      'FastAPI',
+      'MySQL',
+      'SQLAlchemy',
+      'React',
+      'Vite',
+      'Rust',
+    ],
+
+    purpose:
+      '클라우드에 올라오는 파일을 사람이 일일이 확인하지 않아도 악성 여부를 빠르게 판정하고, 악성 파일을 놓치는 미탐을 최소화하는 것을 목표로 했습니다.',
+
+    features: [
+      '로지스틱 회귀 기준선과 Random Forest·LightGBM·XGBoost·MLP 동일 조건 비교',
+      '전체 데이터로 학습한 XGBoost 모델 서빙',
+      '단건(JSON)·일괄(CSV) 검사와 격리·허용 판정, 판정 근거 표시',
+      '검사 현황 대시보드와 검사 기록 조회',
+      '로그인·회원가입과 관리자 회원 승인·정지 관리',
+    ],
+
+    responsibilities: [
+      'LightGBM 모델 학습·검증 및 기준값 선정',
+      '로그인·회원가입 화면 구현 및 가입 승인 대기·로그인 실패 안내',
+      '로그인 상태 확인 후 역할(일반 회원·관리자)별 메뉴 구성',
+      'CSV 일괄 검사 파서·API·화면 구현 및 오류 처리 규칙 설계',
+      '예시 CSV 생성기로 11가지 유형의 시험 파일 검사 기능 구현',
+      '관리자 회원 관리 화면의 가입 승인·거절, 회원 정지 기능 구현',
+    ],
+
+    experience:
+      '가입 신청 → 관리자 승인 → 로그인으로 이어지는 흐름에 맞춰 단계마다 사용자에게 지금 상태를 안내했고, 역할에 따라 메뉴와 악성 확률 노출 범위를 다르게 했습니다. CSV 일괄 검사는 파일 전체를 거부하는 경우와 일부 행만 건너뛰는 경우를 나누어, 사용자가 바로 고칠 수 있도록 오류 사유를 보여주었습니다.',
+
+    screenshots: [
+      {
+        src: 'images/projects/malware-gate/csv-batch.webp',
+        title: 'CSV 일괄 검사',
+        description: '예시 파일 유형 선택, 검사 결과 요약·판정 표',
+      },
+      {
+        src: 'images/projects/malware-gate/signup.webp',
+        title: '회원가입',
+        description: '가입 신청 후 관리자 승인을 거쳐 로그인',
+      },
+      {
+        src: 'images/projects/malware-gate/login-pending.webp',
+        title: '로그인',
+        description: '승인 대기 등 로그인 실패 사유 안내',
+      },
+      {
+        src: 'images/projects/malware-gate/admin-members.webp',
+        title: '관리자 회원 관리',
+        description: '가입 승인 대기 목록과 회원 목록·검색',
+      },
+      {
+        src: 'images/projects/malware-gate/admin-approved.webp',
+        title: '가입 승인',
+        description: '승인 결과 안내와 회원 목록 반영',
+      },
+    ],
+
+    videoUrl: '',
+    githubUrl: 'https://github.com/Seol-hye/cloud-malware-predictive-detection',
+
+    retrospective:
+      '모델 실험에서 끝나지 않고, 선정한 모델이 실제 서비스에서 쓰이기까지의 흐름을 경험했습니다. 정해진 담당 영역과 연결 규칙 안에서 작업하며 팀 협업 방식과 입력 검증의 중요성을 배웠습니다.',
+  },
+
+  {
     slug: 'provit',
     name: 'Provit',
     period: '2026.09.14 — 2026.10.08',

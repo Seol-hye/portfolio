@@ -34,6 +34,7 @@ https://seol-hye.github.io/portfolio/
 
 | 프로젝트 | 설명 |
 | --- | --- |
+| Malware Gate | 머신러닝 기반 클라우드 업로드 악성 파일 검사 서비스 |
 | Provit | AI 기반 통합 취업 지원 플랫폼 |
 | 5ASIS | 게임 정보 공유 및 파티 모집 커뮤니티 |
 | Essage | React 기반 팀 협업 커뮤니티 |

@@ -383,6 +383,10 @@ p {
   background: #16816c
 }
 
+.crimson {
+  background: #b4323f
+}
+
 .project-visual:after {
   content: '';
   position: absolute;
