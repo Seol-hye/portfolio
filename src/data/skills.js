@@ -5,6 +5,7 @@ export const skillGroups = [
     items: [
       'Java',
       'JavaScript',
+      'Python',
       'SQL',
     ],
   },
@@ -14,6 +15,7 @@ export const skillGroups = [
       'React',
       'React Router',
       'Zustand',
+      'Axios',
       'Vite',
       'HTML5',
       'CSS3',
@@ -25,6 +27,8 @@ export const skillGroups = [
     items: [
       'Spring MVC',
       'MyBatis',
+      'FastAPI',
+      'JWT',
       'JSP',
       'Oracle DB',
       'XML',
@@ -37,6 +41,8 @@ export const skillGroups = [
       'GitHub',
       'VS Code',
       'Eclipse',
+      'Maven',
+      'Apache Tomcat',
       'Android Studio',
       'Android SDK',
     ],

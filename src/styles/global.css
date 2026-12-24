@@ -368,23 +368,24 @@ p {
 }
 
 .blue {
-  background: #2563eb
+  background: linear-gradient(120deg, #16243a 25%, #26396b 65%, #3f57b0 100%)
 }
 
-.violet {
-  background: #6c5bd5
+/* 5ASIS 로고 그라데이션 (청록 → 금색) */
+.oasis {
+  background: linear-gradient(120deg, #4c737e 35%, #7b8872 70%, #c2a05d 100%)
 }
 
-.orange {
-  background: #d46c38
+.sky {
+  background: linear-gradient(120deg, #1761d6 35%, #2f86ee 70%, #6cc0fb 100%)
 }
 
 .green {
-  background: #16816c
+  background: linear-gradient(120deg, #0b7a75 40%, #3f9c78 70%, #f2c53d 100%)
 }
 
 .crimson {
-  background: #b4323f
+  background: linear-gradient(120deg, #7a1626 25%, #a82a3a 65%, #d14a55 100%)
 }
 
 .project-visual:after {
@@ -1495,4 +1496,26 @@ body.modal-open {
     gap: 14px;
     padding: 22px;
   }
+}
+
+/* 여백이 많은 스크린샷은 핵심 부분을 확대해 표시 (projects.js의 zoom, focus) */
+.screenshot-trigger img {
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--focus, 50% 0%);
+}
+.screenshot-trigger:hover img {
+  transform: scale(calc(var(--zoom, 1) * 1.025));
+}
+
+.hero .hero-summary { max-width: 720px; text-wrap: balance; }
+.hero .hero-actions {
+  justify-content: center;
+  margin-top: 30px;
+}
+.hero-summary,
+.card-body p,
+.detail-section p,
+.detail-section li {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }

@@ -109,6 +109,7 @@ function ProjectScreenshots({ project }) {
                                     src={imageUrl}
                                     alt={`${project.name} - ${image.title}`}
                                     loading="lazy"
+                                    style={{ '--zoom': image.zoom, '--focus': image.focus }}
                                 />
                             </button>
 
@@ -257,16 +258,16 @@ export default function ProjectDetail() {
                     <p>{project.purpose}</p>
                 </section>
 
-                {/* 프로젝트 전체 주요 기능 */}
-                <InfoList
-                    title="프로젝트 전체 주요 기능"
-                    items={project.features}
-                />
-
                 {/* 내가 담당한 기능 */}
                 <InfoList
                     title="핵심 담당 기능"
                     items={project.responsibilities}
+                />
+
+                {/* 프로젝트 전체 주요 기능 */}
+                <InfoList
+                    title="프로젝트 전체 주요 기능"
+                    items={project.features}
                 />
 
                 {/* 구현 경험 */}

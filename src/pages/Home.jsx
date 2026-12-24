@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 
-import { Code2, ExternalLink } from 'lucide-react';
+import { ArrowDown, Code2, ExternalLink } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import ProjectCard from '../components/ProjectCard';
@@ -60,49 +60,28 @@ export default function Home() {
           </h1>
 
           <p className="hero-summary hero-entrance hero-entrance-3">
-            사용자가 편리하게 이용할 수 있는 웹 서비스를
-            만드는 개발자가 되고 싶습니다.
+            사용자가 편리하게 이용할 수 있는 웹 서비스를 만듭니다.
             <br />
-            새로운 기술을 배우고 직접 적용하며,
-            맡은 기능을 끝까지 구현하고 개선하는 경험을
-            쌓고 있습니다.
+            새로운 기술을 배우고 직접 적용하며, 화면부터 서버와
+            데이터베이스까지 맡은 기능을 끝까지 구현합니다.
           </p>
 
-        </div>
-      </section>
-
-      <section
-        id="about"
-        className="section onepage-section"
-        data-scroll-reveal
-      >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">ABOUT ME</p>
-            <h2>개인정보</h2>
+          <div className="hero-actions hero-entrance hero-entrance-3">
+            <Link className="button primary" to="/#projects">
+              프로젝트 보기
+              <ArrowDown size={16} />
+            </Link>
+            <a
+              className="button secondary"
+              href={profile.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub
+              <ExternalLink size={16} />
+            </a>
           </div>
-        </div>
 
-        <div className="home-about-info">
-          {info.filter(([, value]) => value).map(([label, value]) => (
-            <div key={label}>
-              <span>{label}</span>
-
-              <strong>
-                {label === 'GitHub' && value ? (
-                  <a
-                    href={value}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="profile-link"
-                  >
-                    {value.replace(/^https?:\/\//, '')}
-                    <ExternalLink size={15} />
-                  </a>
-                ) : value}
-              </strong>
-            </div>
-          ))}
         </div>
       </section>
 
@@ -120,7 +99,7 @@ export default function Home() {
         </div>
 
         <p className="section-intro">
-          참여한 프로젝트 4개를 소개합니다.
+          참여한 프로젝트 {projects.length}개를 소개합니다.
           카드를 클릭하면 담당 역할과 구현 기능을
           자세히 확인할 수 있습니다.
         </p>
@@ -162,18 +141,16 @@ export default function Home() {
         </div>
       </section>
 
-
-
-      {/* ABOUT ME */}
-      {false && (<section
+      {/* CONTACT */}
+      <section
         id="about"
         className="section onepage-section"
         data-scroll-reveal
       >
         <div className="section-heading">
           <div>
-            <p className="eyebrow">ABOUT ME</p>
-            <h2>개인정보</h2>
+            <p className="eyebrow">CONTACT</p>
+            <h2>연락처</h2>
           </div>
         </div>
 
@@ -198,8 +175,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </section>)}
-
+      </section>
 
     </main>
   );
