@@ -1,6 +1,96 @@
 
 export const projects = [
   {
+    slug: 'safety-119',
+    name: 'Safety 119',
+    period: '2026.12.15 — 2026.12.31',
+    tagline: '센서와 CCTV 사진으로 화재를 판정하고 모의 119 접수까지 처리하는 서비스',
+    description:
+      '연기·온도 센서 값과 CCTV 사진을 AI 모델 2개로 함께 판정하고, 관리자가 근거를 확인한 뒤 모의 119 접수까지 처리하는 3인 팀 프로젝트입니다. 실제 119에는 신고하지 않습니다.',
+    accent: 'amber',
+
+    tech: [
+      'Python',
+      'FastAPI',
+      'SQLite',
+      'XGBoost',
+      'YOLO26n',
+      'SHAP',
+      'JavaScript',
+      'React',
+    ],
+
+    purpose:
+      '사람이 24시간 지켜보기 어려운 현장에서 화재를 빨리 알리고, 센서 하나만 볼 때 생기는 오탐을 줄이는 것을 목표로 했습니다. 센서와 사진이 모두 위험하면 즉시 신고, 하나만 위험하면 사람 확인으로 나누었습니다.',
+
+    features: [
+      '센서 모델(XGBoost)과 이미지 모델(YOLO26n)을 합친 3단계 판정(즉시 신고, 사람 확인, 정상)',
+      '사진 속 불꽃 위치와 센서 판정 근거(SHAP) 표시',
+      '관리자 확인 후 모의 접수번호 발급과 처리 이력 조회',
+      '1분 동안 확인하지 않은 알림을 즉시 신고로 올리기',
+      '동영상을 한 장씩 판정해 알림으로 연결',
+      'CCTV 관제 화면과 배치도, 구역별 통계',
+    ],
+
+    responsibilities: [
+      '판정, 조회, 접수, 오탐 처리 API 설계와 구현 및 API 문서 작성',
+      '센서 기록, 판정, 접수, 처리 이력을 저장하는 SQLite DB 설계',
+      '같은 구역에서 반복된 감지를 알림 1건으로 묶고, 더 위험해지면 즉시 신고로 올리는 기능 구현',
+      '센서 값, 사진, 위치가 빠져도 남은 정보로 판정하는 예외 처리',
+      '즉시 신고(E)와 사람 확인(C)을 구분하는 모의 접수번호 발급',
+      '오탐 원인 저장과 구역별 통계 구현',
+      '화재, 센서 고장, 사진 없음 등 7가지 상황을 재현하는 시뮬레이터와 판정 화면 구현',
+    ],
+
+    experience:
+      '사전 시험에서 16개 상황 중 9개가 기대와 다르게 동작했습니다. 센서 값이나 사진이 하나만 빠져도 요청 전체가 거절되어 알림이 뜨지 않았고, 같은 화재에 알림과 접수번호가 5개씩 생겼습니다. 빠진 정보를 고장으로 표시하고 남은 정보로 판정하도록 바꾸고, 같은 구역의 알림은 하나로 묶되 원래 기록은 모두 남겼습니다. 팀원과 함께 수정한 뒤 22개로 늘린 시험을 팀 서버에서 모두 통과했습니다.',
+
+    screenshots: [
+      {
+        src: 'images/projects/safety-119/report.webp',
+        zoom: 1.35,
+        focus: '100% 22%',
+        title: '즉시 신고 판정',
+        description: '센서와 사진이 모두 위험, 판정 근거와 접수번호 E',
+      },
+      {
+        src: 'images/projects/safety-119/review.webp',
+        zoom: 1.35,
+        focus: '100% 22%',
+        title: '사람 확인 판정',
+        description: '사진만 위험해 관리자가 확인한 뒤 접수, 접수번호 C',
+      },
+      {
+        src: 'images/projects/safety-119/no-photo.webp',
+        zoom: 1.35,
+        focus: '100% 22%',
+        title: '사진이 없을 때',
+        description: '센서만으로 판정하고 카메라 점검 안내',
+      },
+      {
+        src: 'images/projects/safety-119/no-zone.webp',
+        zoom: 1.35,
+        focus: '100% 22%',
+        title: '위치를 모를 때',
+        description: '알림을 띄우고 위치 확인 필요 표시',
+      },
+      {
+        src: 'images/projects/safety-119/stats.webp',
+        zoom: 1.35,
+        focus: '100% 22%',
+        title: '구역별 통계',
+        description: '시뮬레이터 기록으로 본 구역별 알림 수와 오탐 비율',
+      },
+    ],
+
+    videoUrl: 'https://www.youtube-nocookie.com/embed/aj6ilPFhu-o',
+    githubUrl: 'https://github.com/Seol-hye/safety-119-auto-call',
+
+    retrospective:
+      '정상적인 입력만 처리하는 것보다 센서 고장이나 정보 누락처럼 예상하지 못한 상황에서도 알림을 놓치지 않는 것이 더 중요하다는 점을 배웠습니다. 시험에서 찾은 문제를 팀원과 나누어 고치고 다시 확인하면서, 시험 항목을 먼저 정해 두는 것의 필요성을 느꼈습니다.',
+  },
+
+  {
     slug: 'malware-gate',
     name: 'Malware Gate',
     period: '2026.11.26 — 2026.12.11',

@@ -31,6 +31,7 @@ export const skillGroups = [
       'JWT',
       'JSP',
       'Oracle DB',
+      'SQLite',
       'XML',
     ],
   },

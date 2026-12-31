@@ -388,6 +388,10 @@ p {
   background: linear-gradient(120deg, #7a1626 25%, #a82a3a 65%, #d14a55 100%)
 }
 
+.amber {
+  background: linear-gradient(120deg, #1f1b18 30%, #8a3a1c 70%, #e8703a 100%)
+}
+
 .project-visual:after {
   content: '';
   position: absolute;
